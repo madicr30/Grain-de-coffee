@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grain de Café – Coffee Shop Cosy à Montauban | Café de Spécialité & Brunch</title>
+  <meta name="description"
+    content="Grain de Café à Montauban : coffee shop cosy, café de spécialité et brunch maison au cœur de la ville." />
+  <meta name="keywords"
+    content="coffee shop Montauban, café Montauban, café de spécialité Montauban, brunch Montauban, meilleur café à Montauban, coffee shop cosy Montauban centre, brunch fait maison Montauban, où boire un bon café à Montauban" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Grain de Café" />
+  <meta property="og:title" content="Grain de Café – Coffee Shop Cosy à Montauban" />
+  <meta property="og:description"
+    content="Café de spécialité, brunch maison et ambiance cocooning au cœur de Montauban." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <link rel="canonical" href="https://grainDecafe-montauban.fr/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Images/favicon.png">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Schema.org SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Grain de Café",
+    "description": "Coffee shop cosy, café de spécialité et brunch maison au cœur de Montauban.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "18 Place Nationale",
+      "addressLocality": "Montauban",
+      "postalCode": "82000",
+      "addressCountry": "FR"
+    },
+    "servesCuisine": ["Café de spécialité", "Brunch", "Pâtisseries"],
+    "priceRange": "€€",
+    "url": "https://grainDecafe-montauban.fr",
+    "openingHours": ["Mo-Fr 07:30-19:00", "Sa-Su 08:00-19:30"]
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="#hero" class="nav-logo" aria-label="Grain de Café – Accueil">
+      <img src="Images/Logo-gdc-removebg-preview.png" alt="Logo Grain de Café">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#carte">La Carte</a></li>
+      <li><a href="#ambiance">Notre Histoire</a></li>
+      <li><button class="btn btn-caramel" onclick="openReservation()" aria-label="Ouvrir le formulaire de réservation">
+          Réserver une table
+        </button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu mobile" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#carte" onclick="closeMobile()">La Carte</a>
+    <a href="#ambiance" onclick="closeMobile()">Notre Histoire</a>
+    <a href="#cta" onclick="closeMobile()">Réserver une table</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-label="Accueil">
+    <div class="hero-bg" role="img" aria-label="Intérieur chaleureux du coffee shop Grain de Café"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="grain-texture" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge fade-in">☕ Coffee Shop · Montauban</div>
+      <h1 class="fade-in fade-in-delay-1">
+        <em>Grain</em><br>de Café
+      </h1>
+      <p class="hero-subtitle fade-in fade-in-delay-2">Le café cosy au cœur de Montauban</p>
+      <p class="hero-desc fade-in fade-in-delay-3">
+        Torréfié avec soin, servi dans une ambiance chaleureuse et cocooning.
+        Un espace pour ralentir, savourer et se retrouver.
+      </p>
+      <div class="hero-actions fade-in fade-in-delay-4">
+        <a href="Images/carte_grain_de_cafe.pdf" class="btn btn-caramel">Découvrir la carte</a>
+        <button class="btn btn-outline-light" onclick="openRecette()" aria-label="Découvrir la recette secrète du jour">
+          ✨ Ta Recette Secrète
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Découvrir</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== CARTE ===== -->
+  <section id="carte" aria-labelledby="carte-title">
+    <div class="carte-header fade-in">
+      <div class="section-label">Notre Carte</div>
+      <h2 class="section-title" id="carte-title">Nos <em>spécialités</em></h2>
+      <p class="section-desc">
+        Chez Grain de Café, nous proposons des cafés de spécialité soigneusement sélectionnés
+        et des produits faits maison, avec exigence et amour du détail.
+      </p>
+    </div>
+
+    <!-- carte -->
+    <style>
+      /* --- SECTION CARTE BENTO --- */
+      .carte-bento-section {
+        padding: 100px 20px;
+        background-color: white;
+        /* Fond blanc pour faire ressortir les images */
+        text-align: center;
+      }
+
+      .subtitle {
+        margin-bottom: 60px;
+        color: var(--caramel-chaud);
+        font-style: italic;
+        opacity: 0.8;
+      }
+
+      /* Grille Bento */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 250px);
+        /* Hauteur fixe des lignes */
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Styles de base pour chaque item */
+      .bento-item {
+        position: relative;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        background-color: var(--lait-avoine);
+        /* Couleur de fond en attendant l'image */
+      }
+
+      .bento-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* L'image remplit la case sans déformer */
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      /* Overlay de texte au survol */
+      .bento-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(62, 44, 35, 0.9), transparent 70%);
+        display: flex;
+        align-items: flex-end;
+        /* Texte en bas */
+        padding: 30px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .bento-text {
+        text-align: left;
+        color: white;
+      }
+
+      .bento-text h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+      }
+
+      .bento-text p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-bottom: 10px;
+      }
+
+      .bento-text .price {
+        display: inline-block;
+        background: var(--rose-poudre);
+        color: var(--cafe-intense);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.9rem;
+      }
+
+      /* EFFETS AU SURVOL (Hover) */
+      .bento-item:hover img {
+        transform: scale(1.08);
+        /* Zoom léger de l'image */
+      }
+
+      .bento-item:hover .bento-overlay {
+        opacity: 1;
+        /* Apparition de l'overlay */
+      }
+
+      /* DÉFINITION DES TAILLES BENTO */
+      .item-large {
+        grid-column: span 1;
+        grid-row: span 2;
+        /* Grande verticale */
+      }
+
+      .item-medium {
+        grid-column: span 2;
+        grid-row: span 1;
+        /* Moyenne horizontale */
+      }
+
+      .item-small {
+        grid-column: span 1;
+        grid-row: span 1;
+        /* Carré simple */
+      }
+
+      .item-wide {
+        grid-column: span 3;
+        grid-row: span 1;
+        /* Très large horizontale */
+      }
+
+      /* Responsive pour Mobile */
+      @media (max-width: 900px) {
+        .bento-grid {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: auto;
+          /* Hauteur auto */
+          gap: 15px;
+        }
+
+        .bento-item {
+          grid-column: span 2 !important;
+          /* Tout le monde en pleine largeur */
+          grid-row: span 1 !important;
+          height: 300px;
+          /* Hauteur fixe sur mobile */
+        }
+      }
+    </style>
+    <section class="carte-bento-section" id="carte">
+      <div class="carte-container">
+        <h2 class="gsap-reveal">Notre Carte Gourmande</h2>
+        <p class="subtitle gsap-reveal">Découvrez nos spécialités, du grain à l'assiette.</p>
+
+        <div class="bento-grid">
+
+          <div class="bento-item item-small bento-animate">
+            <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&q=75"
+              alt="Café de Spécialité V60">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>V60 Origine</h3>
+                <p>Filtration douce, notes florales.</p>
+                <span class="price">6.00€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-item item-medium bento-animate">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600"
+              alt="Matcha Latte">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>Matcha Matsuri</h3>
+                <p>Cérémonie & Lait d'avoine.</p>
+                <span class="price">5.80€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-item item-medium bento-animate">
+            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=75" alt="Matcha Latte">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>Matcha Matsuri</h3>
+                <p>Cérémonie & Lait d'avoine.</p>
+                <span class="price">5.80€</span>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="bento-item item-small bento-animate">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=75"
+              alt="Croissant artisanal">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>Croissant Pur Beurre</h3>
+                <span class="price">3.20€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-item item-small bento-animate">
+            <img src="https://images.unsplash.com/photo-1534620808146-d33bb39128b2?auto=format&fit=crop&w=400"
+              alt="Croissant artisanal">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>Croissant Pur Beurre</h3>
+                <span class="price">3.20€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-item item-small bento-animate">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400"
+              alt="Cappuccino Onctueux">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>Cappuccino</h3>
+                <span class="price">4.50€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-item item-wide bento-animate">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800"
+              alt="Assiette Brunch complet">
+            <div class="bento-overlay">
+              <div class="bento-text">
+                <h3>L'Assiette Brunch</h3>
+                <p>Avocado toast, œuf poché, granola maison.</p>
+                <span class="price">14.00€</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pdf-wrapper gsap-reveal">
+          <a href="carte-grain-de-cafe.pdf" target="_blank" class="btn-pdf">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <div class="carte-footer fade-in">
+              <a href="Images/carte_grain_de_cafe.pdf" class="btn btn-primary">Voir la carte complète</a>
+            </div>
+    </section>
+    </a>
+    </div>
+    </div>
+  </section>
+  <script>// Enregistrement du plugin ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animation d'apparition de la Grille Bento au scroll
+    gsap.from(".bento-animate", {
+      scrollTrigger: {
+        trigger: ".bento-grid", // L'animation se déclenche quand la grille est visible
+        start: "top 80%", // Déclenchement quand le haut de la grille atteint 80% du bas de l'écran
+        toggleActions: "play none none none" // Joue l'animation une seule fois
+      },
+      duration: 1.2,
+      y: 80, // Arrive par le bas
+      opacity: 0, // Commence invisible
+      scale: 0.9, // Commence légèrement plus petit
+      stagger: 0.2, // Décale l'apparition de chaque item (effet cascade)
+      ease: "power4.out" // Animation fluide et élégante
+    });</script>
+
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+     SECTION 1 — AMBIANCE
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="gdc-ambiance" id="ambiance">
+    <div class="gdc-ambiance__noise"></div>
+
+    <!-- Bloc texte éditorial gauche -->
+    <div class="gdc-ambiance__text" data-anim="ambiance-text">
+      <span class="gdc-label">L'endroit</span>
+      <h2 class="gdc-ambiance__heading">
+        Un refuge<br><em>chaleureux</em><br>au cœur de<br>Montauban
+      </h2>
+      <p class="gdc-ambiance__body">
+        Ici, le temps ralentit. La lumière filtre à travers de grandes fenêtres,
+        le bois patiné des tables porte l'empreinte de mille conversations.
+        Grain de Café est né d'une seule conviction : un bon café mérite
+        un bel écrin.
+      </p>
+      <div class="gdc-ambiance__signature">
+        <span>— Sophie &amp; Marc, fondateurs</span>
+      </div>
+    </div>
+
+    <!-- Mosaïque photos -->
+    <div class="gdc-mosaic" data-anim="mosaic">
+      <!-- Photos via Unsplash (libres de droits, thème café) -->
+      <div class="gdc-mosaic__item gdc-mosaic__item--tall" data-anim="mosaic-img">
+        <div class="gdc-mosaic__img-wrap">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80&fit=crop"
+            alt="Intérieur chaleureux du café" loading="lazy">
+        </div>
+      </div>
+      <div class="gdc-mosaic__item gdc-mosaic__item--top" data-anim="mosaic-img">
+        <div class="gdc-mosaic__img-wrap">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80&fit=crop"
+            alt="Cappuccino latte art" loading="lazy">
+        </div>
+      </div>
+      <div class="gdc-mosaic__item gdc-mosaic__item--bottom" data-anim="mosaic-img">
+        <div class="gdc-mosaic__img-wrap">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80&fit=crop"
+            alt="Espace convivial" loading="lazy">
+        </div>
+      </div>
+      <div class="gdc-mosaic__item gdc-mosaic__item--wide" data-anim="mosaic-img">
+        <div class="gdc-mosaic__img-wrap">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80&fit=crop"
+            alt="Barista au travail" loading="lazy">
+        </div>
+        <div class="gdc-mosaic__caption">Notre barista en action</div>
+      </div>
+    </div>
+
+    <!-- Chiffre flottant décoratif -->
+    <div class="gdc-ambiance__stat" data-anim="stat">
+      <span class="gdc-ambiance__stat-number">2019</span>
+      <span class="gdc-ambiance__stat-label">Depuis</span>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+     SECTION 2 — VALEURS
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="gdc-valeurs" id="valeurs">
+    <div class="gdc-valeurs__bg-text" aria-hidden="true">Valeurs</div>
+
+    <div class="gdc-valeurs__intro" data-anim="valeurs-intro">
+      <span class="gdc-label gdc-label--light">Ce qui nous guide</span>
+      <h2 class="gdc-valeurs__title">Nos valeurs,<br><em>au grain près</em></h2>
+    </div>
+
+    <div class="gdc-valeurs__grid">
+
+      <div class="gdc-valeur" data-anim="valeur">
+        <div class="gdc-valeur__icon-wrap">
+          <!-- Icône : graine / origine -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity=".2" />
+            <path d="M24 38 C24 38 12 28 12 20 C12 13.4 17.4 8 24 8 C30.6 8 36 13.4 36 20 C36 28 24 38 24 38Z"
+              stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" />
+            <path d="M24 8 Q30 18 24 38" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3" />
+            <circle cx="24" cy="20" r="3" fill="currentColor" opacity=".7" />
+          </svg>
+        </div>
+        <h3 class="gdc-valeur__title">Traçabilité totale</h3>
+        <p class="gdc-valeur__text">Chaque tasse raconte un voyage. Nous connaissons le nom du producteur, l'altitude de
+          la parcelle, la date de récolte.</p>
+      </div>
+
+      <div class="gdc-valeur" data-anim="valeur">
+        <div class="gdc-valeur__icon-wrap">
+          <!-- Icône : flamme / torréfaction -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity=".2" />
+            <path
+              d="M24 40 C16 40 10 34 10 26 C10 20 14 15 18 12 C18 16 20 18 22 18 C20 14 22 8 28 6 C26 12 30 16 30 20 C32 18 33 15 33 12 C37 16 38 22 38 26 C38 34 32 40 24 40Z"
+              stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" />
+            <path d="M24 40 C20 36 18 32 20 28 C21 26 23 26 24 28 C25 26 27 26 28 28 C30 32 28 36 24 40Z"
+              fill="currentColor" opacity=".4" />
+          </svg>
+        </div>
+        <h3 class="gdc-valeur__title">Torréfaction artisanale</h3>
+        <p class="gdc-valeur__text">Nos cafés sont torréfiés à Montauban, en petites fournées, avec une attention portée
+          à
+          chaque profil de chauffe.</p>
+      </div>
+
+      <div class="gdc-valeur" data-anim="valeur">
+        <div class="gdc-valeur__icon-wrap">
+          <!-- Icône : mains / communauté -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity=".2" />
+            <path d="M10 32 C10 32 14 22 20 22 L24 22 L28 22 C34 22 38 32 38 32" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <path d="M16 22 C16 18 19 14 24 14 C29 14 32 18 32 22" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" fill="none" />
+            <path d="M20 32 L20 38 M28 32 L28 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="24" cy="14" r="3.5" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </div>
+        <h3 class="gdc-valeur__title">Commerce équitable</h3>
+        <p class="gdc-valeur__text">Nous payons nos producteurs au-dessus du cours mondial. Une chaîne juste, du caféier
+          à
+          votre tasse.</p>
+      </div>
+
+      <div class="gdc-valeur" data-anim="valeur">
+        <div class="gdc-valeur__icon-wrap">
+          <!-- Icône : feuille / éco -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity=".2" />
+            <path d="M12 36 C12 36 16 20 30 14 C38 10 38 10 38 10 C38 10 38 20 30 26 C22 32 12 36 12 36Z"
+              stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" />
+            <path d="M12 36 L24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-dasharray="2 3" />
+            <path d="M20 36 C20 36 20 30 24 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="gdc-valeur__title">Éco-responsable</h3>
+        <p class="gdc-valeur__text">Emballages compostables, marc de café réutilisé, lait végétal par défaut disponible.
+          La planète mérite qu'on y pense.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+     SECTION 3 — NOTRE HISTOIRE / ORIGINE DU CAFÉ
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="gdc-histoire" id="notre-histoire">
+    <div class="gdc-histoire__bg-img">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1400&q=70&fit=crop"
+        alt="Plants de café en altitude" loading="lazy">
+      <div class="gdc-histoire__overlay"></div>
+    </div>
+
+    <div class="gdc-histoire__content">
+
+      <!-- Intro -->
+      <div class="gdc-histoire__intro" data-anim="histoire-intro">
+        <span class="gdc-label gdc-label--cream">Notre histoire</span>
+        <h2 class="gdc-histoire__title">
+          De la<br><em>plantation</em><br>à la tasse
+        </h2>
+        <div class="gdc-histoire__scroll-hint" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+
+      <!-- Timeline -->
+      <div class="gdc-timeline" data-anim="timeline">
+        <div class="gdc-timeline__line" data-anim="timeline-line"></div>
+
+        <div class="gdc-timeline__item" data-anim="timeline-item">
+          <div class="gdc-timeline__dot"></div>
+          <div class="gdc-timeline__card">
+            <div class="gdc-timeline__step">01</div>
+            <div class="gdc-timeline__icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 4 C10 4 6 9 6 14 C6 20 16 28 16 28 C16 28 26 20 26 14 C26 9 22 4 16 4Z"
+                  stroke="currentColor" stroke-width="1.5" fill="none" />
+                <circle cx="16" cy="14" r="3" fill="currentColor" opacity=".6" />
+              </svg>
+            </div>
+            <h3>L'origine</h3>
+            <p>Nos grains naissent en altitude, entre 1 400 et 2 200 m. Éthiopie, Pérou, Colombie — chaque terroir donne
+              une âme différente.</p>
+            <span class="gdc-timeline__tag">Altitude &amp; Terroir</span>
+          </div>
+        </div>
+
+        <div class="gdc-timeline__item gdc-timeline__item--right" data-anim="timeline-item">
+          <div class="gdc-timeline__dot"></div>
+          <div class="gdc-timeline__card">
+            <div class="gdc-timeline__step">02</div>
+            <div class="gdc-timeline__icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.5" />
+                <path d="M11 16 Q16 10 21 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>La sélection</h3>
+            <p>Nous visitons nos producteurs chaque année. Le café est cueillit à la main, cerise par cerise, au pic de
+              maturité.</p>
+            <span class="gdc-timeline__tag">Sélection manuelle</span>
+          </div>
+        </div>
+
+        <div class="gdc-timeline__item" data-anim="timeline-item">
+          <div class="gdc-timeline__dot"></div>
+          <div class="gdc-timeline__card">
+            <div class="gdc-timeline__step">03</div>
+            <div class="gdc-timeline__icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M8 24 C8 24 10 14 16 10 C22 14 24 24 24 24" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" fill="none" />
+                <path d="M12 24 C12 22 14 20 16 20 C18 20 20 22 20 24" fill="currentColor" opacity=".4" />
+              </svg>
+            </div>
+            <h3>La torréfaction</h3>
+            <p>À Montauban, dans notre atelier, chaque fournée est suivie à la minute. Profils clairs, médiums ou corsés
+              :
+              nous cherchons l'équilibre parfait.</p>
+            <span class="gdc-timeline__tag">Montauban · Artisanal</span>
+          </div>
+        </div>
+
+        <div class="gdc-timeline__item gdc-timeline__item--right" data-anim="timeline-item">
+          <div class="gdc-timeline__dot"></div>
+          <div class="gdc-timeline__card">
+            <div class="gdc-timeline__step">04</div>
+            <div class="gdc-timeline__icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M8 24 L8 14 C8 10 11 8 16 8 C21 8 24 10 24 14 L24 24" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+                <path d="M6 24 L26 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M14 8 C14 6 18 6 18 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Votre tasse</h3>
+            <p>Dans les 4 jours après torréfaction, le café arrive chez nous. Vous le buvez au meilleur de lui-même —
+              frais, vivant, expressif.</p>
+            <span class="gdc-timeline__tag">Fraîcheur garantie</span>
+          </div>
+        </div>
+
+      </div><!-- /timeline -->
+
+      <!-- Citation finale -->
+      <div class="gdc-histoire__quote" data-anim="histoire-quote">
+        <blockquote>
+          "Un bon café ne se trouve pas,<br>il se choisit — avec soin, depuis le début."
+        </blockquote>
+        <cite>— Grain de Café, Montauban</cite>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== CTA SECONDAIRE ===== -->
+  <section id="cta" aria-labelledby="cta-title">
+    <div class="cta-content">
+      <div class="section-label fade-in">Venez nous rendre visite</div>
+      <h2 class="cta-title fade-in fade-in-delay-1" id="cta-title">
+        Réservez votre<br><em>moment cosy</em>
+      </h2>
+      <p class="cta-desc fade-in fade-in-delay-2">
+        Une table pour deux, un coin pour travailler, ou un brunch en famille —
+        réservez votre moment chez Grain de Café. Ou laissez-vous surprendre par notre recette secrète du jour.
+      </p>
+      <div class="cta-actions fade-in fade-in-delay-3">
+        <button class="btn btn-caramel" onclick="openReservation()" aria-label="Ouvrir le formulaire de réservation">
+          Réserver une table
+        </button>
+        <button class="btn btn-outline-light" onclick="openRecette()" aria-label="Découvrir la recette secrète du jour">
+          ✨ Ta Recette Secrète
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENT -->
+  <section class="avis-section" id="avis">
+    <div class="avis-header">
+      <h2>Ce que disent nos habitués</h2>
+      <p>Le café est une expérience que l'on partage ensemble.</p>
+    </div>
+
+    <div class="avis-grid">
+      <div class="avis-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Le Bulle de Nuage est une révélation ! L'endroit est tellement chaleureux, on s'y sent comme à la maison."
+        </p>
+        <div class="client-info">
+          <strong>Sophie L.</strong>
+          <span>Montauban</span>
+        </div>
+      </div>
+
+      <div class="avis-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Enfin un vrai café de spécialité ici. Le brunch est généreux et le matcha latte est parfaitement dosé."</p>
+        <div class="client-info">
+          <strong>Marc-Antoine</strong>
+          <span>Barista Amateur</span>
+        </div>
+      </div>
+
+      <div class="avis-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Coup de cœur pour la décoration en briques. C’est mon spot préféré pour télétravailler dans le calme."</p>
+        <div class="client-info">
+          <strong>Emma R.</strong>
+          <span>Digital Nomad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" aria-label="Grain de Café – retour en haut">
+          <span class="dot" aria-hidden="true"></span>
+          Grain de Café
+        </a>
+        <p>Coffee shop cosy, café de spécialité et brunch maison au cœur de Montauban. Un lieu pensé pour ralentir et
+          savourer.</p>
+        <address class="footer-address" aria-label="Adresse du café">
+          <strong>📍 Adresse</strong>
+          18 Place Nationale<br>82000 Montauban, France
+        </address>
+        <div class="footer-contact-links">
+          <div>📞 <a href="tel:+33563010000">+33 5 63 01 00 00</a></div>
+          <div>✉️ <a href="mailto:bonjour@grainDecafe-montauban.fr">bonjour@grainDecafe-montauban.fr</a></div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Explorer</h5>
+        <ul>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#ambiance">Notre histoire</a></li>
+          <li><a href="#cta">Réserver</a></li>
+          <li><a href="#">Brunch du week-end</a></li>
+          <li><a href="#">Offres à emporter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Horaires</h5>
+        <ul>
+          <li><a href="#">Lun – Ven : 7h30 – 19h</a></li>
+          <li><a href="#">Sam – Dim : 8h00 – 19h30</a></li>
+          <li><a href="#">Brunch Sam &amp; Dim</a></li>
+          <li><a href="#">10h00 – 14h00</a></li>
+        </ul>
+        <div class="footer-socials-wrapper">
+          <h5>Suivez-nous</h5>
+          <div class="footer-socials" aria-label="Réseaux sociaux">
+            <a href="#" class="social-link" aria-label="Instagram de Grain de Café">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook de Grain de Café">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok de Grain de Café">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Grain de Café · Montauban · Tous droits réservés</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">CGV</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL RÉSERVATION ===== -->
+  <div class="modal-overlay" id="reservationModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="section-label" style="margin-bottom:0.4rem;">Réservation</div>
+          <h3 id="modal-title">Réserver une table</h3>
+        </div>
+        <button class="modal-close" onclick="closeReservation()" aria-label="Fermer">✕</button>
+      </div>
+      <form id="reservationForm" onsubmit="submitReservation(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Marie" required />
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Dupont" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="marie@email.fr" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="heure">Heure</label>
+            <select id="heure" name="heure" required>
+              <option value="">Choisir</option>
+              <option>08:00</option>
+              <option>08:30</option>
+              <option>09:00</option>
+              <option>09:30</option>
+              <option>10:00</option>
+              <option>10:30</option>
+              <option>11:00</option>
+              <option>14:00</option>
+              <option>14:30</option>
+              <option>15:00</option>
+              <option>15:30</option>
+              <option>16:00</option>
+              <option>17:00</option>
+              <option>18:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="personnes">Nombre de personnes</label>
+          <select id="personnes" name="personnes">
+            <option>1 personne</option>
+            <option>2 personnes</option>
+            <option>3 personnes</option>
+            <option>4 personnes</option>
+            <option>5 personnes</option>
+            <option>6+ personnes</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary modal-submit">Confirmer la réservation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL RECETTE ===== -->
+  <div class="modal-overlay" id="recetteModal" role="dialog" aria-modal="true" aria-labelledby="recette-title">
+    <div class="modal recipe-modal">
+      <div class="modal-header">
+        <div>
+          <div class="section-label" style="margin-bottom:0.4rem;">✨ Surprise</div>
+          <h3 id="recette-title">Ta Recette Secrète</h3>
+        </div>
+        <button class="modal-close" onclick="closeRecette()" aria-label="Fermer">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:#9a7260; margin-bottom:1rem;">
+        Choisissez votre humeur du moment et découvrez une recette exclusive de notre barista.
+      </p>
+      <div class="form-group">
+        <label for="humeur">Votre humeur</label>
+        <select id="humeur">
+          <option value="cosy">🧸 Cosy &amp; réconfort</option>
+          <option value="energise">⚡ Énergisé &amp; focus</option>
+          <option value="fraicheur">🌿 Fraîcheur &amp; légèreté</option>
+          <option value="aventure">🌍 Aventure &amp; exotisme</option>
+          <option value="douceur">🍪 Douceur &amp; gourmandise</option>
+        </select>
+      </div>
+      <button class="btn btn-caramel" onclick="genererRecette()" style="width:100%; justify-content:center;"
+        id="recetteBtn">
+        Générer ma recette ✨
+      </button>
+      <div class="recipe-result" id="recetteResult" style="display:none;" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="scroll-top" id="scrollTop" aria-label="Retour en haut de page"
+    onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</body>
+
+</html>
